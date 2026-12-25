@@ -1,0 +1,6 @@
+{
+  "name": "E-Raport PP Miftahul Ulum Kalisat",
+  "description": "Sistem Informasi Akademik dan E-Raport Digital Pondok Pesantren Miftahul Ulum Kalisat untuk penilaian santri, akhlak, kehadiran, dan cetak rapor PDF A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

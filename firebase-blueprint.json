@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "Admin Marker",
+      "description": "Trusted allowlist document granting administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user role and optional linked student or teacher ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "kepala", "ustaz", "wali", "santri"] },
+        "linkedId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "linkedId", "createdAt", "updatedAt"]
+    },
+    "SchoolSettings": {
+      "title": "School Settings",
+      "description": "Global Pondok Pesantren metadata, active term, and raport lock flag.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "headmaster": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "raportLocked": { "type": "boolean" },
+        "seeded": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "shortName", "address", "city", "academicYear", "semester", "headmaster", "raportLocked", "seeded", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Ustaz or Ustazah record including contact number (PII restricted to staff).",
+      "type": "object",
+      "properties": {
+        "nip": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "phone": { "type": "string", "maxLength": 30 },
+        "specialty": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nip", "name", "gender", "phone", "specialty", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "Class Room",
+      "description": "Pondok class or rombel and assigned homeroom teacher name.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "level": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "waliId": { "type": "string", "maxLength": 128 },
+        "waliName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "level", "waliId", "waliName", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Curriculum subject with short code and KKM threshold.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kkm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "kkm", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Santri personal record (PII restricted to staff and linked student owner).",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "birthPlace": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["Aktif", "Lulus", "Pindah"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nis", "name", "birthPlace", "birthDate", "gender", "address", "parentName", "classId", "status", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "Grade": {
+      "title": "Academic Grade",
+      "description": "Subject score components and achievement description per student and semester.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "tugas": { "type": "number" },
+        "harian": { "type": "number" },
+        "uts": { "type": "number" },
+        "uas": { "type": "number" },
+        "praktik": { "type": "number" },
+        "finalScore": { "type": "number" },
+        "desc": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "subjectId", "classId", "semester", "tugas", "harian", "uts", "uas", "praktik", "finalScore", "desc", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Akhlak": {
+      "title": "Akhlak Record",
+      "description": "Eight character and discipline ratings per student and semester.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "guru": { "type": "string", "enum": ["A", "B", "C"] },
+        "ortu": { "type": "string", "enum": ["A", "B", "C"] },
+        "jamaah": { "type": "string", "enum": ["A", "B", "C"] },
+        "mengaji": { "type": "string", "enum": ["A", "B", "C"] },
+        "rapi": { "type": "string", "enum": ["A", "B", "C"] },
+        "sopan": { "type": "string", "enum": ["A", "B", "C"] },
+        "tanggung": { "type": "string", "enum": ["A", "B", "C"] },
+        "aktif": { "type": "string", "enum": ["A", "B", "C"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "semester", "guru", "ortu", "jamaah", "mengaji", "rapi", "sopan", "tanggung", "aktif", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Sick, excused, and unexcused absence counts per student and semester.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "sakit": { "type": "number" },
+        "izin": { "type": "number" },
+        "alpa": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "semester", "sakit", "izin", "alpa", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DisciplineRecord": {
+      "title": "Discipline Record",
+      "description": "Student achievement or violation entry with point delta.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Prestasi", "Pelanggaran"] },
+        "desc": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "points": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "type", "desc", "points", "date", "createdBy", "createdAt"]
+    },
+    "WaliNote": {
+      "title": "Wali Note",
+      "description": "Homeroom teacher note and promotion decision per student and semester.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "note": { "type": "string", "maxLength": 600 },
+        "decision": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "semester", "note", "decision", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "School-wide announcements posted by Admin or Kepala Pondok.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "date", "createdBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable activity log recording changes made by staff.",
+      "type": "object",
+      "properties": {
+        "time": { "type": "string", "maxLength": 30 },
+        "user": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["time", "user", "action", "actorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "AdminMarker", "description": "Admin UID allowlist." },
+    "/userProfiles/{uid}": { "schema": "UserProfile", "description": "Role profiles linked to Firebase Auth UIDs." },
+    "/settings/{settingId}": { "schema": "SchoolSettings", "description": "Global Pondok settings and lock flag." },
+    "/teachers/{teacherId}": { "schema": "Teacher", "description": "Teaching staff records." },
+    "/classes/{classId}": { "schema": "ClassRoom", "description": "Pondok class rooms." },
+    "/subjects/{subjectId}": { "schema": "Subject", "description": "Curriculum subjects." },
+    "/students/{studentId}": { "schema": "Student", "description": "Santri records." },
+    "/grades/{gradeId}": { "schema": "Grade", "description": "Academic scores per student, subject, semester." },
+    "/akhlak/{akhlakId}": { "schema": "Akhlak", "description": "Akhlak and discipline evaluations." },
+    "/attendance/{attendanceId}": { "schema": "Attendance", "description": "Absence totals per semester." },
+    "/records/{recordId}": { "schema": "DisciplineRecord", "description": "Achievement and violation records." },
+    "/waliNotes/{noteId}": { "schema": "WaliNote", "description": "Homeroom teacher notes and decisions." },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Pondok announcements." },
+    "/auditLogs/{logId}": { "schema": "AuditLog", "description": "Immutable activity audit trail." }
+  }
+}
